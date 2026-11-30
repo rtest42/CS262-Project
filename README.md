@@ -76,7 +76,7 @@ chmod +x scripts/run_experiments.sh    # first time only
 
 - `results/*.csv`: one row per sample, with the column names in the header (time, messages sent, alive nodes, RMS error, maximum error, error against the survivors' mean, bias, total sum and total weight).
 - `results/logs/*.txt`: console output of each run, including the final sample, traffic counters and the conservation check.
-- Plots: [name the plotting script(s) you use and what they produce, for example `scripts/plot_results.py`].
+- `results/plots/*.png`: images of plots generated from the CSV files as well as a summary plot.
 
 ## Project structure
 
