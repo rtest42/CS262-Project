@@ -24,7 +24,7 @@ public record ExperimentConfig(
         double churnRate, double lossProbability,
         Duration meanTick, Duration duration, Duration sampleInterval) {
 
-    public enum Algorithm {PAIRWISE, PUSH_SUM, MOMENTUM}
+    public enum Algorithm { PAIRWISE, PUSH_SUM, PUSH_SUM_TB, MOMENTUM }
 
     /**
      * Shape of the initial readings: independent noise, a smooth left-to-right gradient, or a hot half and a cold half.

@@ -50,20 +50,30 @@ public final class Network {
         return nodes.get(id);
     }
 
-    public void send(int to, Message m) {
+    /** @return true if the message reached the target's inbox, false if it was lost or the target is dead or unknown. */
+    public boolean send(int to, Message m) {
         sent.increment();
         if (lossProbability > 0 && ThreadLocalRandom.current().nextDouble() < lossProbability) {
             lost.increment();
             recordLostMass(m);
-            return;
+            return false;
         }
         var target = nodes.get(to);
         if (target == null || !target.isAlive()) {
             toDead.increment();
             recordLostMass(m);
-            return;
+            return false;
         }
         target.deliver(m);
+        return true;
+    }
+
+    /** A sender that takes a dropped share back calls this, so the mass stops counting as lost. */
+    public void refund(Message m) {
+        if (m instanceof Message.Share(var from, var s, var w)) {
+            lostS.add(-s);
+            lostW.add(-w);
+        }
     }
 
     /**

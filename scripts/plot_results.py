@@ -28,13 +28,13 @@ import numpy as np
 import pandas as pd
 
 NAME = re.compile(
-    r"^(?P<algo>push_sum|pairwise|momentum)_n(?P<n>\d+)"
+    r"^(?P<algo>push_sum_tb|push_sum|pairwise|momentum)_n(?P<n>\d+)"
     r"(?:_L[\d._]+?_R[\d._]+?_tick\d+ms)?"
     r"_(?P<field>iid|smooth|half)"
     r"_churn(?P<churn>\d+[._]\d+)_loss(?P<loss>\d+[._]\d+)_seed(?P<seed>\d+)$")
 
-COLORS = {"push_sum": "#1f7a7a", "pairwise": "#d9672a", "momentum": "#7a5fb0"}
-LABELS = {"push_sum": "Push-sum", "pairwise": "Pairwise", "momentum": "Momentum"}
+COLORS = {"push_sum": "#1f7a7a", "push_sum_tb": "#3b82c4", "pairwise": "#d9672a", "momentum": "#7a5fb0"}
+LABELS = {"push_sum": "Push-sum", "push_sum_tb": "Push-sum + take-back", "pairwise": "Pairwise", "momentum": "Momentum"}
 OLD_TICK_SEC = 0.05   # used only if an old CSV has no tUnits column
 
 
@@ -208,7 +208,7 @@ def main():
     ap.add_argument("--out", default="results/plots", help="output directory")
     ap.add_argument("--n", type=int, default=1000, help="only runs with this many sensors (0 = all)")
     ap.add_argument("--field", help="only this field: IID, SMOOTH or HALF")
-    ap.add_argument("--algo", help="only this algorithm: PUSH_SUM, PAIRWISE or MOMENTUM")
+    ap.add_argument("--algo", help="only this algorithm: PUSH_SUM, PUSH_SUM_TB, PAIRWISE or MOMENTUM")
     ap.add_argument("--only", choices=["compare", "summary", "all"], default="all")
     ap.add_argument("--show", action="store_true", help="also open the figure windows")
     args = ap.parse_args()
@@ -224,7 +224,7 @@ def main():
 
     rows = summarize(runs)
     rows.to_csv(out_dir / "summary.csv", index=False)
-    cols = ["t_1e1", "t_1e2", "final_rms", "final_bias", "final_bias_surv",
+    cols = ["t_1e2", "t_1e2", "final_rms", "final_bias", "final_bias_surv",
             "msgs_per_node_unit", "min_alive", "max_components"]
     table = rows.groupby(["field", "cond", "algo"])[cols].mean()
     table.insert(0, "seeds", rows.groupby(["field", "cond", "algo"]).size())

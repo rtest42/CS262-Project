@@ -6,11 +6,7 @@ import edu.sjsu.cs262.gossip.data.TemperatureField;
 import edu.sjsu.cs262.gossip.metrics.CsvWriter;
 import edu.sjsu.cs262.gossip.metrics.Monitor;
 import edu.sjsu.cs262.gossip.net.Network;
-import edu.sjsu.cs262.gossip.node.GossipNode;
-import edu.sjsu.cs262.gossip.node.MomentumNode;
-import edu.sjsu.cs262.gossip.node.NodeFactory;
-import edu.sjsu.cs262.gossip.node.PairwiseNode;
-import edu.sjsu.cs262.gossip.node.PushSumNode;
+import edu.sjsu.cs262.gossip.node.*;
 import edu.sjsu.cs262.gossip.topology.GraphBuilder;
 import edu.sjsu.cs262.gossip.topology.GraphChecks;
 
@@ -60,6 +56,7 @@ public final class Experiment {
             case PAIRWISE -> new PairwiseNode(id, x, y, v, net, clock, cfg.seed());
             case PUSH_SUM -> new PushSumNode(id, x, y, v, net, clock, cfg.seed());
             case MOMENTUM -> new MomentumNode(id, x, y, v, net, clock, cfg.seed());
+            case PUSH_SUM_TB -> new PushSumTakeBackNode(id, x, y, v, net, clock, cfg.seed());
         };
 
         var nodes = new CopyOnWriteArrayList<GossipNode>();    // Monitor and ChurnController share this

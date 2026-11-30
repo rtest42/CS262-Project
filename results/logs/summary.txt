@@ -13,3 +13,13 @@ ok    momentum_n1000_L500.0_R50.000_tick50ms_smooth_churn1.0_loss0.05_seed42
 ok    push_sum_n1000_L500.0_R50.000_tick50ms_smooth_churn5.0_loss0.05_seed42
 ok    pairwise_n1000_L500.0_R50.000_tick50ms_smooth_churn5.0_loss0.05_seed42
 ok    momentum_n1000_L500.0_R50.000_tick50ms_smooth_churn5.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_iid_churn0.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_iid_churn1.0_loss0.0_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_iid_churn5.0_loss0.0_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_iid_churn1.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_iid_churn5.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_smooth_churn0.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_smooth_churn1.0_loss0.0_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_smooth_churn5.0_loss0.0_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_smooth_churn1.0_loss0.05_seed42
+ok    push_sum_tb_n1000_L500.0_R50.000_tick50ms_smooth_churn5.0_loss0.05_seed42
