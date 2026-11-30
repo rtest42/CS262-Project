@@ -103,10 +103,10 @@ def summarize(runs):
 # ---------- figure type 1: algorithms overlaid, one figure per condition ----------
 
 PANELS = [
-    ("tUnits", "rmsError", True, "Error vs time", "time (units of mean tick)", "RMS error (°C)"),
-    ("msgs", "rmsError", True, "Error vs messages", "messages per sensor", "RMS error (°C)"),
-    ("tUnits", "bias", False, "Bias vs time", "time (units of mean tick)", "mean estimate − original mean (°C)"),
-    ("tUnits", "rmsErrorSurvivors", True, "Error vs the survivors' mean", "time (units of mean tick)", "RMS error (°C)"),
+    ("tUnits", "rmsError", True, "Error vs time", "time (units of mean tick)", "RMS error (°)"),
+    ("msgs", "rmsError", True, "Error vs messages", "messages per sensor", "RMS error (°)"),
+    ("tUnits", "bias", False, "Bias vs time", "time (units of mean tick)", "mean estimate − original mean (°)"),
+    ("tUnits", "rmsErrorSurvivors", True, "Error vs the survivors' mean", "time (units of mean tick)", "RMS error (°)"),
 ]
 
 
@@ -156,9 +156,9 @@ def plot_summary(rows, field, out_dir):
     algos = [a for a in COLORS if a in set(g.algo)]
     metrics = [
         ("t_1e2", "Time to 1% error (time units)", "mean", False),
-        ("final_bias", "Final bias, typical size (°C)", "rms", False),
+        ("final_bias", "Final bias, typical size (°)", "rms", False),
         ("msgs_per_node_unit", "Messages per sensor per time unit", "mean", False),
-        ("final_rms_surv", "Final error vs survivors' mean (°C)", "mean", True),
+        ("final_rms_surv", "Final error vs survivors' mean (°)", "mean", True),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(14, 9))
     w = 0.8 / len(algos)

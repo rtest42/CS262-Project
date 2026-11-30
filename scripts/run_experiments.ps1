@@ -21,7 +21,7 @@ $conditions = @(
     @{ churn = "1.0"; loss = "0.05" },   # churn 1 + loss
     @{ churn = "5.0"; loss = "0.05" }    # churn 5 + loss
 )
-$algorithms = @("PUSH_SUM_TB")
+$algorithms = @("PAIRWISE", "MOMENTUM", "PUSH_SUM", "PUSH_SUM_TB")
 
 $runs = @()
 foreach ($c in $conditions) {
