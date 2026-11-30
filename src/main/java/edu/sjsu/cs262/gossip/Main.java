@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.Locale;
 
 /**
- * Usage: java ... Main n=200 L=500 R=50 tickMs=50 algorithm=PUSH_SUM field=SMOOTH churn=0.5 loss=0.05 durationSec=30 seed=1
+ * Usage: java ... Main n=1000 L=500 R=50 tickMs=50 algorithm=PUSH_SUM field=SMOOTH churn=0.5 loss=0.05 durationSec=120 seed=42
  */
 public final class Main {
 
