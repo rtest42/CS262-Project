@@ -22,7 +22,8 @@ public class PushSumNode extends GossipNode {
         var m = mass();
         double s = m.s() / 2, w = m.w() / 2;
         setMass(s, w);                                  // keep half
-        net.send(target, new Message.Share(id, s, w));  // push half
+        // net.send(target, new Message.Share(id, s, w));  // push half
+        pushShare(target, s, w);          // push half
     }
 
     @Override
@@ -31,5 +32,10 @@ public class PushSumNode extends GossipNode {
             var cur = mass();
             setMass(cur.s() + s, cur.w() + w);
         }
+    }
+
+    /** Pushes a share. Basic push-sum sends and forgets: if the message is dropped, that mass is gone. */
+    protected void pushShare(int target, double s, double w) {
+        net.send(target, new Message.Share(id, s, w));
     }
 }

@@ -5,7 +5,7 @@
 
 # ---- settings you may change ----
 $seeds    = @(42)            # later: 1..10 for replications (each seed repeats the whole grid)
-$fields   = @("IID")      # add "HALF" and/or "IID" to repeat the grid on other fields
+$fields   = @("SMOOTH")      # add "HALF" and/or "IID" to repeat the grid on other fields
 $duration = 120              # seconds per run (2400 time units at tickMs=50)
 
 # Fixed setup
@@ -21,7 +21,7 @@ $conditions = @(
     @{ churn = "1.0"; loss = "0.05" },   # churn 1 + loss
     @{ churn = "5.0"; loss = "0.05" }    # churn 5 + loss
 )
-$algorithms = @("PUSH_SUM", "PAIRWISE", "MOMENTUM")
+$algorithms = @("PAIRWISE", "MOMENTUM", "PUSH_SUM", "PUSH_SUM_TB")
 
 $runs = @()
 foreach ($c in $conditions) {

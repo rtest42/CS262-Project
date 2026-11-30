@@ -17,7 +17,7 @@ import edu.sjsu.cs262.gossip.sim.SimClock;
  */
 public class PairwiseNode extends GossipNode {
 
-    private static final int TIMEOUT_TICKS = 10;
+    private static final int TIMEOUT_TICKS = 2;
 
     private boolean pending;
     private int pendingTarget, pendingSeq, seqCounter;

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Gossip-Based Randomized Consensus in Dynamic Networks"
+type: software
+authors:
+  - family-names: "Li"
+    given-names: "Royce"
+version: "1.0.0"
+# date-released: "2026-11-29"
+repository-code: "https://github.com/rtest42/CS262-Project"
+license: "MIT"
+abstract: "Java simulator comparing gossip averaging algorithms (pairwise, push-sum, push-sum with take-back, momentum) under node churn and message loss."
+keywords:
+  - gossip
+  - distributed averaging
+  - consensus
+  - churn
