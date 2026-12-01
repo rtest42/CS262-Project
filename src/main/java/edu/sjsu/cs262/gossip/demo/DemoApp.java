@@ -54,8 +54,8 @@ public final class DemoApp {
 
     // Small and slow, so it is easy to watch.
     private static final String[] DEFAULTS = {
-            "n=60", "L=300", "R=60", "seed=7", "tickMs=300", "durationSec=60",
-            "field=HALF", "algorithm=PUSH_SUM_TB", "loss=0.05", "churn=0.3"};
+            "n=20", "L=100", "R=60", "seed=42", "tickMs=1000", "durationSec=15",
+            "field=HALF", "algorithm=PAIRWISE", "loss=0.05", "churn=0.5"};
 
     private static final Color BLUE = new Color(0x3B82F6), RED = new Color(0xEF4444);
     private static final Color DARK = new Color(0x16202E), ORANGE = new Color(0xD9672A);
