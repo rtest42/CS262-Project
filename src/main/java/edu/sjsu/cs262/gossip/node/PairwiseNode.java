@@ -279,7 +279,7 @@ public class PairwiseNode extends GossipNode {
         //
         // The initiator keeps its current value unchanged
         // until it receives a Reply.
-        this.net.send(
+        boolean delivered = this.net.send(
                 target,
                 new Message.Request(
                         this.id,
@@ -288,6 +288,11 @@ public class PairwiseNode extends GossipNode {
                         this.momentum()
                 )
         );
+
+        if (!delivered && this.detectsFailedSends())
+
+            // Message was dropped; try again next tick
+            this.pending = false;
     }
 
     // ---------------------------------------------------------
@@ -385,14 +390,17 @@ public class PairwiseNode extends GossipNode {
                     // Conservation requirement:
                     // r.initiator() + r.responder()
                     // = theirValue + old
-                    this.net.send(
-                            from,
-                            new Message.Reply(
-                                    this.id,
-                                    seq,
-                                    r.initiator() - theirValue
-                            )
+                    Message.Reply reply = new Message.Reply(
+                            this.id,
+                            seq,
+                            r.initiator() - theirValue
                     );
+
+                    if (!this.net.send(from, reply) && this.detectsFailedSends()) {
+                        this.net.refund(reply);
+                        this.setMass(old, 1.0);
+                        this.onReverted();
+                    }
                 }
             }
 
@@ -468,4 +476,10 @@ public class PairwiseNode extends GossipNode {
             }
         }
     }
+
+    /** Idealized failure detection (like Kempe's take-back). Plain pairwise has none. */
+    protected boolean detectsFailedSends() { return false; }
+
+    /** Called after a responder undid an exchange. */
+    protected void onReverted() {}
 }

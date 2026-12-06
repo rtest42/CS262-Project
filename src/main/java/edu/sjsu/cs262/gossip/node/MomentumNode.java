@@ -73,6 +73,8 @@ public class MomentumNode extends PairwiseNode {
     // so no synchronization is necessary.
     private double lastChange;
 
+    private double previousChange;
+
     /**
      * Constructs a MomentumNode.
      * <p>
@@ -213,6 +215,13 @@ public class MomentumNode extends PairwiseNode {
         // Positive = value increased.
         // Negative = value decreased.
         // Zero = value remained unchanged.
+        this.previousChange = this.lastChange;
+
         this.lastChange = newValue - oldValue;
+    }
+
+    @Override
+    protected void onReverted() {
+        this.lastChange = this.previousChange;
     }
 }

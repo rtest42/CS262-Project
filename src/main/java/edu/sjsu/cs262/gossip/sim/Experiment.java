@@ -58,6 +58,8 @@ public final class Experiment {
             case MOMENTUM -> new MomentumNode(id, x, y, v, net, clock, cfg.seed());
             case PUSH_SUM_TB -> new PushSumTakeBackNode(id, x, y, v, net, clock, cfg.seed());
             case HYBRID -> new HybridNode(id, x, y, v, net, clock, cfg.seed());
+            case PAIRWISE_TB -> new PairwiseTakeBackNode(id, x, y, v, net, clock, cfg.seed());
+            case MOMENTUM_TB -> new MomentumTakeBackNode(id, x, y, v, net, clock, cfg.seed());
         };
 
         var nodes = new CopyOnWriteArrayList<GossipNode>();    // Monitor and ChurnController share this

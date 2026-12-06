@@ -112,6 +112,8 @@ public final class DemoApp {
                 case PUSH_SUM_TB -> new PushSumTakeBackNode(id, x, y, v, network, clock, cfg.seed());
                 case MOMENTUM -> new MomentumNode(id, x, y, v, network, clock, cfg.seed());
                 case HYBRID -> new HybridNode(id, x, y, v, network, clock, cfg.seed());
+                case PAIRWISE_TB -> new PairwiseTakeBackNode(id, x, y, v, network, clock, cfg.seed());
+                case MOMENTUM_TB -> new MomentumTakeBackNode(id, x, y, v, network, clock, cfg.seed());
             };
             for (int i = 0; i < g.size(); i++) {
                 var node = factory.create(i, g.x()[i], g.y()[i], readings.values()[i]);
@@ -180,6 +182,8 @@ public final class DemoApp {
             case PUSH_SUM_TB -> "Push-sum + take-back";
             case MOMENTUM -> "Momentum";
             case HYBRID -> "Hybrid";
+            case PAIRWISE_TB -> "Pairwise + take-back";
+            case MOMENTUM_TB -> "Momentum + take-back";
         };
     }
 

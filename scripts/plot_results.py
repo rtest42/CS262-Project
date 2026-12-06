@@ -27,13 +27,15 @@ import numpy as np
 import pandas as pd
 
 NAME = re.compile(
-    r"^(?P<algo>push_sum_tb|push_sum|pairwise|momentum|hybrid)_n(?P<n>\d+)"
+    r"^(?P<algo>push_sum_tb|pairwise_tb|momentum_tb|push_sum|pairwise|momentum|hybrid)_n(?P<n>\d+)"
     r"(?:_L[\d._]+?_R[\d._]+?_tick\d+ms)?"
     r"_(?P<field>iid|smooth|half)"
     r"_churn(?P<churn>\d+[._]\d+)_loss(?P<loss>\d+[._]\d+)_seed(?P<seed>\d+)$")
 
-COLORS = {"push_sum": "#1f7a7a", "push_sum_tb": "#3b82c4", "pairwise": "#d9672a", "momentum": "#7a5fb0", "hybrid": "#4c9f50"}
-LABELS = {"push_sum": "Push-sum", "push_sum_tb": "Push-sum + take-back", "pairwise": "Pairwise", "momentum": "Momentum", "hybrid": "Hybrid"}
+COLORS = {"push_sum": "#1f7a7a", "push_sum_tb": "#3b82c4", "pairwise": "#d9672a", "pairwise_tb": "#e8a06b",
+          "momentum": "#7a5fb0", "momentum_tb": "#a58fd0", "hybrid": "#4c9f50"}
+LABELS = {"push_sum": "Push-sum", "push_sum_tb": "Push-sum + take-back", "pairwise": "Pairwise", "pairwise_tb": "Pairwise + recovery",
+          "momentum": "Momentum", "momentum_tb": "Momentum + recovery", "hybrid": "Hybrid"}
 OLD_TICK_SEC = 0.05   # used only if an old CSV has no tUnits column
 
 
@@ -197,7 +199,7 @@ def main():
     ap.add_argument("--out", default="results/plots", help="output directory")
     ap.add_argument("--n", type=int, default=1000, help="only runs with this many sensors (0 = all)")
     ap.add_argument("--field", help="only this field: IID, SMOOTH or HALF")
-    ap.add_argument("--algo", help="only this algorithm: PUSH_SUM, PUSH_SUM_TB, PAIRWISE, MOMENTUM or HYBRID")
+    ap.add_argument("--algo", help="only this algorithm: PUSH_SUM, PUSH_SUM_TB, PAIRWISE, PAIRWISE_TB, MOMENTUM, MOMENTUM_TB or HYBRID")
     ap.add_argument("--only", choices=["compare", "summary", "all"], default="all")
     ap.add_argument("--show", action="store_true", help="also open the figure windows")
     args = ap.parse_args()

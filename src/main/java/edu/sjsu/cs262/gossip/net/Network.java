@@ -250,14 +250,20 @@ public final class Network {
      */
     public void refund(Message m) {
 
-        // Check whether the dropped message was a Push-Sum Share.
-        if (m instanceof Message.Share(int from, double s, double w)) {
+        switch (m) {
+            case Message.Share(int from, double s, double w) -> {
+                lostS.add(-s);
+                lostW.add(-w);
+            }
+            case Message.Reply(int from, int seq, double delta) ->
+                    lostS.add(-delta);
+            case Message.PairReply(int from, int seq, double ds, double dw) -> {
+                lostS.add(-ds);
+                lostW.add(-dw);
+            }
+            default -> {
 
-            // Subtract the refunded sum from the lost-sum counter.
-            this.lostS.add(-s);
-
-            // Subtract the refunded weight from the lost-weight counter.
-            this.lostW.add(-w);
+            }
         }
     }
 

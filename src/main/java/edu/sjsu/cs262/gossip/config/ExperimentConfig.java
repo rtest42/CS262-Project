@@ -110,7 +110,11 @@ public record ExperimentConfig(
         MOMENTUM,
 
         // Combines multiple gossip algorithm strategies.
-        HYBRID
+        HYBRID,
+
+        PAIRWISE_TB,
+
+        MOMENTUM_TB
     }
 
     /**

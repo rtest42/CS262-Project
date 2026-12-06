@@ -439,7 +439,7 @@ public class HybridNode extends PushSumTakeBackNode {
         // m.w() = sender's current weight
         //
         // A failed send is handled by the timeout mechanism.
-        this.net.send(
+        boolean sent = this.net.send(
                 target,
                 new Message.PairRequest(
                         this.id,
@@ -448,6 +448,8 @@ public class HybridNode extends PushSumTakeBackNode {
                         m.w()
                 )
         );
+
+        if (!sent) this.pending = false;
 
         // A request was attempted.
         return true;
@@ -550,7 +552,7 @@ public class HybridNode extends PushSumTakeBackNode {
                 // have equalized their respective s and w values
                 // at the time of this calculation, assuming the
                 // initiator's values have not changed.
-                setMass(
+                this.setMass(
                         cur.s() - ds,
                         cur.w() - dw
                 );
@@ -563,10 +565,12 @@ public class HybridNode extends PushSumTakeBackNode {
                 //
                 // The receiver has already applied the
                 // opposite changes locally.
-                this.net.send(
-                        from,
-                        new Message.PairReply(this.id, seq, ds, dw)
-                );
+                Message.PairReply reply = new Message.PairReply(this.id, seq, ds, dw);
+
+                if (!this.net.send(from, reply)) {
+                    this.net.refund(reply);
+                    this.setMass(cur.s(), cur.w());
+                }
             }
 
             // -------------------------------------------------
