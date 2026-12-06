@@ -567,6 +567,7 @@ public class HybridNode extends PushSumTakeBackNode {
                 // opposite changes locally.
                 Message.PairReply reply = new Message.PairReply(this.id, seq, ds, dw);
 
+                // If the message failed to send, perform a refund.
                 if (!this.net.send(from, reply)) {
                     this.net.refund(reply);
                     this.setMass(cur.s(), cur.w());

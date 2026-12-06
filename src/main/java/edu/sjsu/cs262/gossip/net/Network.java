@@ -250,17 +250,33 @@ public final class Network {
      */
     public void refund(Message m) {
 
+        // Pattern matching identifies the specific message type
+        // and extracts its record components.
         switch (m) {
+
             case Message.Share(int from, double s, double w) -> {
+
+                // Restore the lost sum component.
                 lostS.add(-s);
+
+                // Restore the lost weight component.
                 lostW.add(-w);
             }
             case Message.Reply(int from, int seq, double delta) ->
+
+                    // Restore the lost sum component.
                     lostS.add(-delta);
+
             case Message.PairReply(int from, int seq, double ds, double dw) -> {
+
+                // Restore the lost sum component.
                 lostS.add(-ds);
+
+                // Restore the lost weight component.
                 lostW.add(-dw);
             }
+
+            // Ignore other messages because they are not subject to losing mass.
             default -> {
 
             }

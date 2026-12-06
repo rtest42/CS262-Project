@@ -114,8 +114,12 @@ public record ExperimentConfig(
         // Combines multiple gossip algorithm strategies.
         HYBRID,
 
+        // Like pairwise, but with the same take-back algorithm
+        // that was implemented in push-sum.
         PAIRWISE_TB,
 
+        // Like momentum, but with the same take-back algorithm
+        // that was implemented in push-sum.
         MOMENTUM_TB
     }
 
@@ -295,40 +299,6 @@ public record ExperimentConfig(
         }
         value = value.trim();
         if (!value.isEmpty()) kv.put(key, value);                        // an empty value means "use the default"
-    }
-
-    /**
-     * Helper function for parsing command-line arguments.
-     *
-     * @param args command-line arguments in key=value format
-     * @return a HashMap that stores parsed arguments
-     */
-    private static HashMap<String, String> fromArgsHelper(String[] args) {
-        HashMap<String, String> kv = new HashMap<>();
-
-        // Process each command-line argument.
-        for (String a : args) {
-
-            // Split the argument into key and value using the first '='.
-            // The limit of 2 ensures that additional '=' characters
-            // remain part of the value.
-            String[] p = a.split("=", 2);
-
-            // Validate the argument format and check whether its key
-            // is included in the list of supported configuration keys.
-            if (p.length != 2 || !KEYS.contains(p[0]))
-
-                throw new IllegalArgumentException(
-                        "Unknown argument '" + a + "'. Keys: " + KEYS);
-
-            // Store the parsed key-value pair.
-            // If the same key appears more than once, the latest value
-            // replaces the previous value.
-            kv.put(p[0], p[1]);
-
-        }
-
-        return kv;
     }
 
     private static ExperimentConfig fromMap(Map<String, String> kv) {

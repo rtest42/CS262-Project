@@ -93,7 +93,7 @@ public final class TemperatureField {
         // XOR with a constant creates a separate random stream from
         // other random generators used in the experiment.
         // This helps maintain reproducibility.
-        var rng = new SplittableRandom(
+        SplittableRandom rng = new SplittableRandom(
                 cfg.seed() ^ 0x9E3779B97F4A7C15L);
 
         // Create an array to store the temperature reading of each node.
