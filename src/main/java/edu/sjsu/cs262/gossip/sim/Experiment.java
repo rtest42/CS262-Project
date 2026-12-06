@@ -57,6 +57,7 @@ public final class Experiment {
             case PUSH_SUM -> new PushSumNode(id, x, y, v, net, clock, cfg.seed());
             case MOMENTUM -> new MomentumNode(id, x, y, v, net, clock, cfg.seed());
             case PUSH_SUM_TB -> new PushSumTakeBackNode(id, x, y, v, net, clock, cfg.seed());
+            case HYBRID -> new HybridNode(id, x, y, v, net, clock, cfg.seed());
         };
 
         var nodes = new CopyOnWriteArrayList<GossipNode>();    // Monitor and ChurnController share this
