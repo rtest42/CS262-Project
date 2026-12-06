@@ -61,7 +61,7 @@ public class MomentumNode extends PairwiseNode {
     // BETA = 0.3 means that 30% of the difference between
     // the nodes' previous changes contributes to the
     // momentum adjustment, with the additional division by 2.
-    private static final double BETA = 0.3;
+    private static final double BETA = Double.parseDouble(System.getProperty("momentum.beta", "0.3"));
 
     // Stores the signed change from this node's most recent exchange.
     //

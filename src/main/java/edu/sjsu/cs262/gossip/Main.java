@@ -51,7 +51,7 @@ public final class Main {
         //
         // ExperimentConfig handles parsing, default values,
         // and validation of the supplied parameters.
-        var cfg = ExperimentConfig.fromArgs(args);
+        var cfg = ExperimentConfig.load(args);
 
         // Generate the output CSV file path.
         //

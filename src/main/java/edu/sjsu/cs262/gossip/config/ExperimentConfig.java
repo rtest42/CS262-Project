@@ -1,8 +1,10 @@
 package edu.sjsu.cs262.gossip.config;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Stores all configuration parameters required to execute one gossip
@@ -144,18 +146,8 @@ public record ExperimentConfig(
     // Example:
     // n=200 algorithm=PUSH_SUM churn=0.5
     private static final Set<String> KEYS = Set.of(
-            "n",
-            "L",
-            "R",
-            "seed",
-            "algorithm",
-            "field",
-            "churn",
-            "loss",
-            "tickMs",
-            "durationSec",
-            "sampleMs"
-    );
+            "n", "L", "R", "seed", "algorithm", "field", "churn", "loss", "tickMs", "durationSec", "sampleMs",
+            "beta", "hybridThreshold", "timeoutTicks", "config");
 
     /**
      * Compact constructor used to validate configuration values
@@ -237,6 +229,33 @@ public record ExperimentConfig(
     }
 
     /**
+     * Settings, lowest priority first: built-in defaults, then experiment.properties (from the classpath, or the file
+     * named by config=path), then key=value command-line arguments.
+     */
+    public static ExperimentConfig load(String... args) throws IOException {
+        var kv = new HashMap<String, String>();
+        String file = null;
+        for (var a : args) if (a.startsWith("config=")) file = a.substring("config=".length());
+
+        var props = new Properties();
+        if (file != null) {
+            try (var in = Files.newBufferedReader(Path.of(file))) { props.load(in); }
+        } else {
+            try (var in = ExperimentConfig.class.getResourceAsStream("/experiment.properties")) {
+                if (in != null) props.load(in);                 // no file is fine: defaults apply
+            }
+        }
+        for (var key : props.stringPropertyNames()) put(kv, key, props.getProperty(key), "the properties file");
+        for (var a : args) {
+            if (a.startsWith("config=")) continue;
+            var p = a.split("=", 2);
+            if (p.length != 2) throw new IllegalArgumentException("Expected key=value, got '" + a + "'");
+            put(kv, p[0], p[1], "the arguments");
+        }
+        return fromMap(kv);
+    }
+
+    /**
      * Creates an ExperimentConfig from command-line arguments.
      * <p>
      * Arguments must use the key=value format.
@@ -260,86 +279,22 @@ public record ExperimentConfig(
      *                                  does not match an enum value
      */
     public static ExperimentConfig fromArgs(String... args) {
+        var kv = new HashMap<String, String>();
+        for (var a : args) {
+            var p = a.split("=", 2);
+            if (p.length != 2) throw new IllegalArgumentException("Expected key=value, got '" + a + "'");
+            put(kv, p[0], p[1], "the arguments");
+        }
+        return fromMap(kv);
+    }
 
-        // Create a map to store parsed configuration arguments.
-        // Each argument key will map to its corresponding string value.
-        HashMap<String, String> kv = fromArgsHelper(args);
-
-        // Read the initial number of nodes.
-        // Default value: 1000.
-        int n = Integer.parseInt(
-                kv.getOrDefault("n", "1000"));
-
-        // Read the simulation area's side length.
-        // Default value: 500.
-        double L = Double.parseDouble(
-                kv.getOrDefault("L", "500"));
-
-        // Read the communication radius.
-        // Default value: 50.
-        double R = Double.parseDouble(
-                kv.getOrDefault("R", "50"));
-
-        // Construct the ExperimentConfig using the parsed values.
-        // getOrDefault() supplies default values for missing arguments.
-        return new ExperimentConfig(
-
-                // Number of initial nodes.
-                n,
-
-                // Side length of the simulation area.
-                L,
-
-                // Communication radius.
-                R,
-
-                // Master random seed.
-                // Default value: 42.
-                Long.parseLong(
-                        kv.getOrDefault("seed", "42")),
-
-                // Select the gossip algorithm.
-                // Convert the provided string to uppercase so that
-                // lowercase and mixed-case inputs are accepted.
-                // Default algorithm: PUSH_SUM.
-                Algorithm.valueOf(
-                        kv.getOrDefault("algorithm", "PUSH_SUM")
-                                .toUpperCase()),
-
-                // Select the initial temperature field.
-                // Default field: IID.
-                Field.valueOf(
-                        kv.getOrDefault("field", "IID")
-                                .toUpperCase()),
-
-                // Network-wide churn rate in events per second.
-                // Default value: 0, meaning churn is disabled.
-                Double.parseDouble(
-                        kv.getOrDefault("churn", "0")),
-
-                // Probability of dropping an individual message.
-                // Default value: 0, meaning no message loss.
-                Double.parseDouble(
-                        kv.getOrDefault("loss", "0")),
-
-                // Average node tick interval in milliseconds.
-                // Default value: 50 milliseconds.
-                Duration.ofMillis(
-                        Long.parseLong(
-                                kv.getOrDefault("tickMs", "50"))),
-
-                // Total experiment duration in seconds.
-                // Default value: 60 seconds.
-                Duration.ofSeconds(
-                        Long.parseLong(
-                                kv.getOrDefault("durationSec", "60"))),
-
-                // Monitoring sample interval in milliseconds.
-                // Default value: 100 milliseconds.
-                Duration.ofMillis(
-                        Long.parseLong(
-                                kv.getOrDefault("sampleMs", "100")))
-        );
+    private static void put(Map<String, String> kv, String key, String value, String source) {
+        if (!KEYS.contains(key)) {
+            throw new IllegalArgumentException("Unknown setting '" + key + "' in " + source
+                    + ". Valid settings: " + new TreeSet<>(KEYS));       // catches typos such as tickMS
+        }
+        value = value.trim();
+        if (!value.isEmpty()) kv.put(key, value);                        // an empty value means "use the default"
     }
 
     /**
@@ -374,5 +329,38 @@ public record ExperimentConfig(
         }
 
         return kv;
+    }
+
+    private static ExperimentConfig fromMap(Map<String, String> kv) {
+        int n = Integer.parseInt(kv.getOrDefault("n", "1000"));
+        double L = Double.parseDouble(kv.getOrDefault("L", "500"));
+        double R = kv.containsKey("R") ? Double.parseDouble(kv.get("R")) : 1.5 * connectivityRadius(n, L);
+        var cfg = new ExperimentConfig(
+                n, L, R,
+                Long.parseLong(kv.getOrDefault("seed", "42")),
+                Algorithm.valueOf(kv.getOrDefault("algorithm", "PUSH_SUM").toUpperCase()),
+                Field.valueOf(kv.getOrDefault("field", "IID").toUpperCase()),
+                Double.parseDouble(kv.getOrDefault("churn", "0")),
+                Double.parseDouble(kv.getOrDefault("loss", "0")),
+                Duration.ofMillis(Long.parseLong(kv.getOrDefault("tickMs", "50"))),
+                Duration.ofSeconds(Long.parseLong(kv.getOrDefault("durationSec", "60"))),
+                Duration.ofMillis(Long.parseLong(kv.getOrDefault("sampleMs", "100"))));
+
+        // Algorithm parameters are read by the node classes through system properties (one configuration per JVM).
+        // A -D option on the command line wins over the file.
+        double beta = Double.parseDouble(kv.getOrDefault("beta", "0.3"));
+        double threshold = Double.parseDouble(kv.getOrDefault("hybridThreshold", "0.02"));
+        int timeout = Integer.parseInt(kv.getOrDefault("timeoutTicks", "10"));
+        if (beta < 0 || beta >= 1) throw new IllegalArgumentException("beta must be in [0, 1)");
+        if (threshold < 0) throw new IllegalArgumentException("hybridThreshold must be >= 0");
+        if (timeout < 1) throw new IllegalArgumentException("timeoutTicks must be >= 1");
+        setDefaultProperty("momentum.beta", String.valueOf(beta));
+        setDefaultProperty("hybrid.threshold", String.valueOf(threshold));
+        setDefaultProperty("gossip.timeoutTicks", String.valueOf(timeout));
+        return cfg;
+    }
+
+    private static void setDefaultProperty(String name, String value) {
+        if (System.getProperty(name) == null) System.setProperty(name, value);
     }
 }

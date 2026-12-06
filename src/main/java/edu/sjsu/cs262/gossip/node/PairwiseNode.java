@@ -48,7 +48,7 @@ public class PairwiseNode extends GossipNode {
 
     // Maximum number of mean clock ticks an initiator waits
     // before giving up on an unanswered request.
-    private static final int TIMEOUT_TICKS = 10;
+    private static final int TIMEOUT_TICKS = Integer.getInteger("gossip.timeoutTicks", 10);
 
     // Indicates whether this node currently has an
     // outstanding request awaiting a response.
