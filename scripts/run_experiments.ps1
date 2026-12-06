@@ -4,24 +4,25 @@
 # Runs ONE experiment at a time (they use real timers, so parallel runs would distort them).
 
 # ---- settings you may change ----
-$seeds    = @(42)            # later: 1..10 for replications (each seed repeats the whole grid)
+$seeds    = @(1..10)            # later: 1..10 for replications (each seed repeats the whole grid)
 $fields   = @("SMOOTH")      # add "HALF" and/or "IID" to repeat the grid on other fields
-$duration = 120              # seconds per run (2400 time units at tickMs=50)
+$duration = 25              # seconds per run (2500 time units at tickMs=10)
 
 # Fixed setup
-$n = 1000; $side = 500; $radius = 50; $tickMs = 50
+$n = 1000; $side = 500; $radius = 50; $tickMs = 10
 
 # ---- the grid ----
 # Failure conditions for pairwise and push-sum.
 # (The failure-free case is already done.) churn/loss strings must match the CSV file names.
 $conditions = @(
-    @{ churn = "0.0"; loss = "0.05" },   # loss only
-    @{ churn = "1.0"; loss = "0.0"  },   # churn 1
-    @{ churn = "5.0"; loss = "0.0"  },   # churn 5
-    @{ churn = "1.0"; loss = "0.05" },   # churn 1 + loss
-    @{ churn = "5.0"; loss = "0.05" }    # churn 5 + loss
+    @{ churn = "0.0"; loss = "0.0" },   # ideal conditions
+    @{ churn = "0.0"; loss = "0.05" },  # loss only
+    @{ churn = "1.0"; loss = "0.0"  }   # churn 1
+    @{ churn = "5.0"; loss = "0.0"  },  # churn 5
+    @{ churn = "1.0"; loss = "0.05" },  # churn 1 + loss
+    @{ churn = "5.0"; loss = "0.05" }   # churn 5 + loss
 )
-$algorithms = @("PAIRWISE", "MOMENTUM", "PUSH_SUM", "PUSH_SUM_TB")
+$algorithms = @("PAIRWISE_TB", "MOMENTUM_TB", "PUSH_SUM_TB", "HYBRID")
 
 $runs = @()
 foreach ($c in $conditions) {

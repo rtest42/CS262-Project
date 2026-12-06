@@ -449,7 +449,7 @@ public class HybridNode extends PushSumTakeBackNode {
                 )
         );
 
-        if (!sent) this.pending = false;
+        if (!sent && this.detectsFailedSends()) this.pending = false;
 
         // A request was attempted.
         return true;
@@ -568,7 +568,7 @@ public class HybridNode extends PushSumTakeBackNode {
                 Message.PairReply reply = new Message.PairReply(this.id, seq, ds, dw);
 
                 // If the message failed to send, perform a refund.
-                if (!this.net.send(from, reply)) {
+                if (!this.net.send(from, reply) && this.detectsFailedSends()) {
                     this.net.refund(reply);
                     this.setMass(cur.s(), cur.w());
                 }
@@ -640,5 +640,9 @@ public class HybridNode extends PushSumTakeBackNode {
                 super.onMessage(m);
 
         }
+    }
+
+    protected boolean detectsFailedSends() {
+        return true;
     }
 }

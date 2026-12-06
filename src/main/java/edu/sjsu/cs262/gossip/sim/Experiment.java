@@ -9,6 +9,7 @@ import edu.sjsu.cs262.gossip.net.Network;
 import edu.sjsu.cs262.gossip.node.*;
 import edu.sjsu.cs262.gossip.topology.GraphBuilder;
 import edu.sjsu.cs262.gossip.topology.GraphChecks;
+import edu.sjsu.cs262.gossip.topology.GraphExport;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -47,6 +48,8 @@ public final class Experiment {
         var graph = connectedGraph(cfg);
         var deg = GraphChecks.degreeStats(graph);
         System.out.printf(Locale.ROOT, "graph: n=%d R=%.4f degree min/mean/max = %d/%.1f/%d%n", cfg.n(), cfg.R(), deg.min(), deg.mean(), deg.max());
+        GraphExport.write(graph, Path.of("results", "graphs",
+                "n" + cfg.n() + "_R" + cfg.R() + "_seed" + cfg.seed() + ".csv"));
 
         var readings = TemperatureField.generate(graph, cfg);
         var net = new Network(cfg.lossProbability());

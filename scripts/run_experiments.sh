@@ -9,16 +9,17 @@
 set -u
 
 # ---- settings you may change ----
-seeds=(42)              # later: 1 2 3 ... 10 for replications (each seed repeats the whole grid)
+seeds=(1..10)              # later: 1 2 3 ... 10 for replications (each seed repeats the whole grid)
 fields=(SMOOTH)         # add HALF and/or IID to repeat the grid on other fields
-duration=120            # seconds per run (2400 time units at tickMs=50)
+duration=25            # seconds per run (2500 time units at tickMs=10)
 
 # Fixed setup
-n=1000; side=500; radius=50; tickMs=50
+n=1000; side=500; radius=50; tickMs=10
 
 # ---- the grid ----
 # Failure conditions, written as "churn:loss". The strings must match the CSV file names.
 conditions=(
+    "0.0:0.0"    # no churn, no loss
     "0.0:0.05"   # loss only
     "1.0:0.0"    # churn 1
     "5.0:0.0"    # churn 5
